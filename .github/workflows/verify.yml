@@ -1,0 +1,25 @@
+name: Public archive checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    env:
+      SITE_URL: https://sydrayyanasif.github.io/dr-shafiqul-abidin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Check published assets against generated output
+        run: |
+          for page in dist/*.html dist/*.css dist/*.js dist/*.pdf dist/*.bib dist/*.ris; do
+            cmp "$page" "$(basename "$page")"
+          done

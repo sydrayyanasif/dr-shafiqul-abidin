@@ -8,7 +8,7 @@ The portfolio includes a searchable publication archive with DOI links, citation
 
 ## GitHub Pages
 
-The publishing source is the main branch, root directory. The GitHub Pages link above becomes available after the first successful deployment. The root contains static HTML, local fonts, the supplied portrait, public CV and citation files. Keep the private CV outside this repository.
+The publishing source is the main branch, root directory. The root contains static HTML, local fonts, the supplied portrait, public CV and citation files. Keep the private CV outside this repository.
 
 ## Development
 
@@ -21,6 +21,8 @@ npm test
 npm run preview
 ```
 
-Extract Source.zip to work with the TypeScript project. The preview is available at http://127.0.0.1:4173/. To update the published copy, set SITE_URL to the GitHub Pages URL, rebuild, copy the contents of dist into the repository root, retain .nojekyll and commit the update. Check that only the public PDF appears in the repository before pushing.
+The source is versioned directly. The preview is available at http://127.0.0.1:4173/. Both build commands always use public/Shafiqul-Abidin-CV.pdf and verify its digest. Do not add private originals. For an approved change, review public text and metadata before changing the digest.
+
+Set SITE_URL=https://sydrayyanasif.github.io/dr-shafiqul-abidin before a release build. Copy the generated public files from dist to the project root, retain .nojekyll and check for obsolete output. CI runs a clean build, tests all page links and checks nested 404 resolution at the project path.
 
 The bibliography is in data/papers.json. Career information and the page templates are in src. Citation styles in styles retain their original license notices. Font and icon licenses are in public/licenses. Contact opens a draft in the visitor’s email app.

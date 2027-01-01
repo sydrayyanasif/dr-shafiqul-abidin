@@ -1,0 +1,49 @@
+{
+  "name": "abidin-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build": "tsc && node --import tsx src/build.ts",
+    "preview": "python3 -m http.server 4173 -b 127.0.0.1 -d dist",
+    "lint": "biome lint src --only=correctness/noUnusedImports --only=correctness/noUnreachable --only=correctness/noUndeclaredVariables --only=correctness/noUnreachableSuper --only=correctness/noUnusedFunctionParameters --only=correctness/noUnusedPrivateClassMembers",
+    "qa": "node tests/check.mjs",
+    "assets": "node tests/print.mjs",
+    "screenshots": "node tests/shots.mjs",
+    "build:public": "tsc && node --import tsx src/build.ts --public"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@citation-js/core": "^0.9.0",
+    "@citation-js/plugin-bibtex": "^0.9.1",
+    "@citation-js/plugin-csl": "^0.9.1",
+    "@citation-js/plugin-ris": "^0.9.1",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "@types/d3-geo": "^3.1.1",
+    "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "axe-core": "^4.14.1",
+    "d3-geo": "^3.1.2",
+    "lucide": "^1.98.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "lighthouse": "^13.9.1"
+  },
+  "private": true
+}
